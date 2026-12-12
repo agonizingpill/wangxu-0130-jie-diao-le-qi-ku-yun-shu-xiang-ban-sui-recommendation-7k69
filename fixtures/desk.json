@@ -1,0 +1,36 @@
+{
+  "tours": {
+    "ref": "tour-winter",
+    "city": "海州",
+    "days": 14
+  },
+  "instruments": {
+    "ref": "horn-7",
+    "tour_key": "tour-winter",
+    "family": "horn",
+    "weight": 18,
+    "tours": "tour-winter"
+  },
+  "cases": {
+    "ref": "case-7",
+    "instrument_key": "horn-7",
+    "shell": "foam",
+    "capacity": 32,
+    "instruments": "horn-7"
+  },
+  "preferences": {
+    "ref": "pref-7",
+    "case_key": "case-7",
+    "performer": "岑号",
+    "ease": 8,
+    "cases": "case-7"
+  },
+  "recommendations": {
+    "ref": "rec-7",
+    "preference_key": "pref-7",
+    "case_key": "case-7",
+    "approved": true,
+    "preferences": "pref-7",
+    "cases": "case-7"
+  }
+}
