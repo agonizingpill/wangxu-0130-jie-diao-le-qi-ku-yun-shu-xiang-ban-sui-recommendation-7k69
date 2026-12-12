@@ -36,6 +36,7 @@ def seed(path):
     module = import_module("domain.seed")
     with storage.transaction(path) as conn:
         result = module.seed(conn)
+        module.seed_loan(conn)
     return {"status": "seeded", "result": result}
 
 

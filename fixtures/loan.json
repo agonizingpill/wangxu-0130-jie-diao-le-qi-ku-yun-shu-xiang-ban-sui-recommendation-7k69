@@ -1,0 +1,40 @@
+{
+  "tour": {"ref": "tour-story", "city": "海州", "days": 14},
+  "instruments": [
+    {"ref": "cello-story", "tour_key": "tour-story", "family": "cello", "weight": 20},
+    {"ref": "violin-story", "tour_key": "tour-story", "family": "violin", "weight": 6},
+    {"ref": "flute-story", "tour_key": "tour-story", "family": "flute", "weight": 3},
+    {"ref": "viola-story", "tour_key": "tour-story", "family": "viola", "weight": 5}
+  ],
+  "cases": [
+    {"ref": "case-cello-story", "instrument_key": "cello-story", "shell": "wood", "capacity": 40},
+    {"ref": "case-violin-story", "instrument_key": "violin-story", "shell": "foam", "capacity": 32},
+    {"ref": "case-flute-story", "instrument_key": "flute-story", "shell": "foam", "capacity": 24},
+    {"ref": "case-viola-story", "instrument_key": "viola-story", "shell": "foam", "capacity": 20}
+  ],
+  "preferences": [
+    {"ref": "pref-cello-story", "case_key": "case-cello-story", "performer": "岑号", "ease": 9},
+    {"ref": "pref-violin-story", "case_key": "case-violin-story", "performer": "岑号", "ease": 8},
+    {"ref": "pref-flute-story", "case_key": "case-flute-story", "performer": "岑号", "ease": 7},
+    {"ref": "pref-viola-story", "case_key": "case-viola-story", "performer": "岑号", "ease": 5}
+  ],
+  "recommendations": [
+    {"ref": "rec-cello-story", "preference_key": "pref-cello-story", "case_key": "case-cello-story", "approved": true},
+    {"ref": "rec-violin-story", "preference_key": "pref-violin-story", "case_key": "case-violin-story", "approved": true},
+    {"ref": "rec-flute-story", "preference_key": "pref-flute-story", "case_key": "case-flute-story", "approved": true},
+    {"ref": "rec-viola-story", "preference_key": "pref-viola-story", "case_key": "case-viola-story", "approved": false}
+  ],
+  "request": {
+    "ref": "loan-story",
+    "tour": "tour-story",
+    "performer": "岑号",
+    "vehicle_limit_kg": 35,
+    "preference_age_days": 0,
+    "days_on_road": 1,
+    "groups": [
+      {"group": "return-home", "instruments": [{"instrument": "cello-story", "deadline": "16:00"}]},
+      {"group": "rehearsal", "instruments": ["violin-story", "flute-story"]},
+      {"group": "standby", "instruments": ["viola-story"]}
+    ]
+  }
+}

@@ -68,3 +68,22 @@ NO_REPLAY = NO_REPLAY | {'plan-tour-cases'}
 
 
 OPERATIONS['report-case-damage'] = (tour_freight.mark_damage, TEAM)
+
+from domain import loan_requests
+
+OPERATIONS['loan-request'] = (loan_requests.submit, TEAM)
+OPERATIONS['inspect-loan-request'] = (loan_requests.inspect, ALL)
+OPERATIONS['history-loan-request'] = (loan_requests.history, TEAM)
+OPERATIONS['withdraw-loan-request'] = (loan_requests.withdraw, ADMIN)
+OPERATIONS['list-loan-request'] = (loan_requests.available, ALL)
+OPERATIONS['decide-loan-request'] = (loan_requests.decide, ADMIN)
+# Suggestions and availability are re-evaluated against current upstream records,
+# so a cached reply must never mask a damaged case or withdrawn recommendation.
+NO_REPLAY = NO_REPLAY | {
+    'loan-request',
+    'inspect-loan-request',
+    'history-loan-request',
+    'withdraw-loan-request',
+    'list-loan-request',
+    'decide-loan-request',
+}

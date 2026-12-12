@@ -1,21 +1,13 @@
 """Bundle approved touring instrument cases under a vehicle mass limit."""
-from dataclasses import dataclass
 from math import exp
 
 from domain import cases, instruments, preferences, recommendations, tours
 from domain.contract import require_int, require_text
+from domain import packing
+from domain.packing import Load
 from runtime.errors import BusinessError
 
 SHELL = {'foam': 2, 'wood': 8}
-
-
-@dataclass(frozen=True)
-class Load:
-    case: str
-    instrument: str
-    mass: int
-    weight: float
-    versions: tuple
 
 
 def choices(conn, tour, performer, recency):
@@ -42,27 +34,17 @@ def choices(conn, tour, performer, recency):
 
 
 def fit(candidates, capacity):
-    bundle = {0: (0.0, ())}
-    for identity in sorted(candidates):
-        group = candidates[identity]
-        preserved = dict(bundle)
-        for existing_mass, (prior_value, chosen) in bundle.items():
-            for item in group:
-                new_mass = existing_mass + item.mass
-                if new_mass > capacity:
-                    continue
-                improved = (prior_value + item.weight, chosen + (item,))
-                previous = preserved.get(new_mass)
-                if previous is None or (
-                    -improved[0], tuple(p.case for p in improved[1])
-                ) < (-previous[0], tuple(p.case for p in previous[1])):
-                    preserved[new_mass] = improved
-        bundle = preserved
-    _, (_, packed) = min(bundle.items(), key=lambda pair: (-pair[1][0], pair[0], tuple(p.case for p in pair[1][1])))
-    return packed
+    return packing.fit(candidates, capacity)
 
 
 def packing_plan(conn, body, role):
+    # A loan request entered through the load-planning entry point is delegated
+    # to the loan-request workflow so both entry points share one suggestion.
+    if body.get('instruments') is not None or body.get('groups') is not None:
+        if role == 'viewer':
+            raise BusinessError("Viewer cannot submit a loan request", 403, code="forbidden")
+        from domain import loan_requests
+        return loan_requests.submit(conn, body, role)
     tour_key = require_text(body, 'tour', limit=80)
     performer = require_text(body, 'performer', limit=80)
     capacity = require_int(body, 'vehicle_limit_kg', 1, 2000)
